@@ -1,33 +1,27 @@
 # TEACHING
 #   current: true → listed under "This term"
 #   updated: used for the "latest teaching" card on the home page
-- name: Complex Variables
+- name: Topology
   code: MAT 320
-  term: Fall 2026
-  level: Undergraduate
+  term: 2026-2
+  level: Graduate
   current: true
   updated: 2026-11-10
-  description: Holomorphic functions, Cauchy's theorem, residues, conformal maps, with lots of pictures.
+  description: General Topology
   materials:
     - { label: Lecture notes, url: '#' }
     - { label: Problem sets, url: '#' }
     - { label: Field plotter, url: /gallery/field-plotter/ }
-- name: Hyperbolic Geometry
-  code: MAT 615
-  term: Fall 2026
-  level: Graduate
+- name: Machine Learning
+  term: 2026-2
+  level: Undergraduate
   current: true
   updated: 2026-09-05
-  description: The hyperbolic plane and space, Fuchsian and Kleinian groups.
+  description: Machine Learning, Deep Learning and the math behind the methods.
   materials:
-    - { label: Syllabus, url: '#' }
-- name: Real Analysis I
+    - { label: Repository, url: 'https://github.com/gmauricio-toledo/math-ML' }
+- name: Kleinian Groups
   code: MAT 301
-  term: Spring 2026
+  term: 2025-1
   level: Undergraduate
   updated: 2026-01-15
-- name: Riemann Surfaces
-  code: MAT 640
-  term: Fall 2025
-  level: Graduate
-  updated: 2025-08-20
