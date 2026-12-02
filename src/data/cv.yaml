@@ -1,15 +1,8 @@
 # CV — short web version. The full PDF goes in /public/cv.pdf
 pdf: /cv.pdf
 positions:
-  - { years: 2019–present, role: Professor, place: Department of Mathematics, Your University }
-  - { years: 2014–2019, role: Associate Professor, place: Another University }
-  - { years: 2012–2014, role: Postdoctoral Fellow, place: Some Institute }
+  - { years: 2022–present, role: Associate Professor, place: Departmento de Matemáticas, Universidad de Sonora }
+  - { years: 2020–2022, role: Postdoctoral Fellow, place: Centro de Investigación en Ciencias, Universidad Autonoma del Estado de Morelos }
 education:
-  - { years: 2012, role: PhD in Mathematics, place: A University, note: 'Advisor: Prof. Advisor' }
-  - { years: 2007, role: BSc in Mathematics, place: A University }
-awards:
-  - { years: 2021, role: Research Prize, place: National Academy }
-  - { years: 2017, role: Teaching Award, place: Another University }
-service:
-  - { years: 2022–present, role: Editorial board, place: A Journal }
-  - { years: 2020–2023, role: Graduate program coordinator, place: Your University }
+  - { years: 2019, role: PhD in Mathematics, place: CIMAT, note: 'Advisor: Dra. Mónica Moreno Rocha, Dr. Ángel Cano Cordero' }
+  - { years: 2014, role: MSc in Mathematics, place: CIMAT }
