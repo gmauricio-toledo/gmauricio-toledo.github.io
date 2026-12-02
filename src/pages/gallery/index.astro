@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Thumb from '../../components/Thumb.astro';
+import Icon from '../../components/Icon.astro';
+import { loadData, mdInline, url, fmtDate, byDateDesc } from '../../lib/data';
+
+const items = loadData<any[]>('gallery');
+const live = items.filter((g) => g.status !== 'soon').sort(byDateDesc('date'));
+const soon = items.filter((g) => g.status === 'soon');
+const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const href = (g: any) => g.url ?? `/gallery/${g.slug}/`;
+---
+
+<Base title="Gallery" heading="Gallery" strip="sine-mix" intro="Interactive tools, visualizations and notes. Most of them run right in your browser.">
+  <section class="section">
+    <div class="grid tools">
+      {
+        live.map((g) => (
+          <a class="card tool" href={url(href(g))}>
+            <Thumb fn={g.fn ?? 'rational'} height="170px" />
+            <div class="tbody">
+              <div class="row">
+                <h3>{g.title}</h3>
+                <span class="tag live">live</span>
+              </div>
+              <p class="muted" set:html={mdInline(g.description)} />
+              <span class="go mono">
+                Open <Icon name="arrow-right" size={14} />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+      {
+        soon.map((g) => (
+          <div class="card tool soon">
+            <Thumb fn={g.fn ?? 'roots'} height="170px" />
+            <div class="tbody">
+              <div class="row">
+                <h3>{g.title}</h3>
+                <span class="tag">soon</span>
+              </div>
+              <p class="muted" set:html={mdInline(g.description)} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    notes.length > 0 && (
+      <section class="section" id="notes">
+        <div class="section-title">
+          <h2>Notes</h2>
+          <span class="count">{notes.length}</span>
+        </div>
+        <ul class="notes">
+          {notes.map((n) => (
+            <li>
+              <a href={url(`/gallery/notes/${n.id}/`)}>
+                <time class="mono faint">{fmtDate(n.data.date.toISOString().slice(0, 10), 'day')}</time>
+                <span>
+                  <strong>{n.data.title}</strong>
+                  {n.data.summary && <span class="muted"> · {n.data.summary}</span>}
+                </span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .tools {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .tool {
+    padding: 0.55rem;
+  }
+  .tbody {
+    padding: 0.9rem 0.6rem 0.5rem;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  .row h3 {
+    margin: 0;
+  }
+  .tool p {
+    font-size: 0.92rem;
+    margin-bottom: 0.7rem;
+  }
+  .soon {
+    opacity: 0.6;
+  }
+  .soon :global(dc-thumb) {
+    filter: grayscale(0.7);
+  }
+  .tag.live {
+    background: color-mix(in srgb, #3fb950 16%, transparent);
+    color: #3fb950;
+  }
+  .go {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  .notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .notes a {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 0.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+  .notes a:hover {
+    text-decoration: none;
+    background: var(--surface);
+  }
+  .notes a :global(svg) {
+    color: var(--text-3);
+  }
+  .notes a:hover :global(svg) {
+    color: var(--accent);
+  }
+  .notes time {
+    font-size: 0.8rem;
+  }
+  @media (max-width: 640px) {
+    .notes a {
+      grid-template-columns: 1fr auto;
+    }
+    .notes time {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

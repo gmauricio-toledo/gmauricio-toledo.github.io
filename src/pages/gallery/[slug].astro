@@ -1,0 +1,77 @@
+---
+// One page per Gallery item that has `embed:` — your menu on top, the tool below.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { loadData, mdInline, url } from '../../lib/data';
+
+export function getStaticPaths() {
+  return loadData<any[]>('gallery')
+    .filter((g) => g.embed && g.status !== 'soon')
+    .map((g) => ({ params: { slug: g.slug }, props: { item: g } }));
+}
+const { item } = Astro.props;
+const src = url(item.embed);
+---
+
+<Base title={item.title} description={item.description}>
+  <div class="container head">
+    <a class="back mono" href={url('/gallery/')}><Icon name="arrow-right" size={14} /> gallery</a>
+    <div class="row">
+      <div>
+        <h1>{item.title}</h1>
+        <p class="muted" set:html={mdInline(item.description)} />
+      </div>
+      <a class="pill solid" href={src} target="_blank" rel="noopener">
+        <Icon name="maximize" size={14} /> Full screen
+      </a>
+    </div>
+  </div>
+  <div class="frame-wrap">
+    <iframe src={src} title={item.title} loading="lazy" allow="fullscreen; clipboard-write"></iframe>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-top: 1.5rem;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+  .back :global(svg) {
+    transform: rotate(180deg);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0 1rem;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 0.2rem;
+  }
+  .row p {
+    margin: 0;
+  }
+  .frame-wrap {
+    padding: 0 1rem 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  iframe {
+    width: 100%;
+    height: calc(100vh - 200px);
+    min-height: 520px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: block;
+  }
+</style>

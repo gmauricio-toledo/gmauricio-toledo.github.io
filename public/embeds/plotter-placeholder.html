@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field plotter (placeholder)</title>
+<style>
+html,body{margin:0;height:100%;background:#12141a;color:#e6e8ee;font:15px/1.5 system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:440px;padding:1.4rem 1.6rem;border-radius:14px;
+background:rgba(18,20,26,.78);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);text-align:center}
+code{color:#7dd3c0}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="box"><strong>Your field plotter goes here.</strong><br>
+This is a placeholder. In <code>src/data/gallery.yaml</code>, set <code>embed:</code> to your plotter's URL and it will appear inside this frame.</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){const W=c.width=innerWidth,H=c.height=innerHeight,im=x.createImageData(W,H),d=im.data,s=6/W;
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=(i-W/2)*s,b=(H/2-j)*s;
+// f(z)=(z^3-1)/(z^2+0.5)
+let r=a*a*a-3*a*b*b-1,m=3*a*a*b-b*b*b,p=a*a-b*b+.5,q=2*a*b,dd=p*p+q*q,u=(r*p+m*q)/dd,v=(m*p-r*q)/dd;
+const h=(Math.atan2(v,u)/(2*Math.PI)+1)%1,l=Math.log2(Math.hypot(u,v)),f=l-Math.floor(l),L=.14+.3*(.35+.65*f),S=.62,
+A=S*Math.min(L,1-L),g=n=>{const k=(n+h*12)%12;return(L-A*Math.max(-1,Math.min(k-3,9-k,1)))*255},k=(j*W+i)*4;
+d[k]=g(0);d[k+1]=g(8);d[k+2]=g(4);d[k+3]=255}x.putImageData(im,0,0)}
+draw();addEventListener('resize',()=>{clearTimeout(window.t);window.t=setTimeout(draw,200)});
+</script></body></html>

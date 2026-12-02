@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { site } from '../../site.config';
+import Nav from '../components/Nav.astro';
+import Banner from '../components/Banner.astro';
+import { url } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Inner pages get a thin banner strip; pick a function id or leave random */
+  strip?: string | false;
+  heading?: string;
+  intro?: string;
+}
+const { title, description, strip, heading, intro } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.title}`;
+const desc = description ?? `${site.name}, ${site.title}. ${site.affiliation}.`;
+---
+
+<!doctype html>
+<html lang="en" data-theme={site.theme} data-mode={site.defaultMode === 'light' ? 'light' : 'dark'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ defaultMode: site.defaultMode }}>
+      (function () {
+        var m = null;
+        try {
+          m = localStorage.getItem('mode');
+        } catch (e) {}
+        if (!m) m = defaultMode === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : defaultMode;
+        document.documentElement.dataset.mode = m;
+      })();
+    </script>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      {
+        heading ? (
+          <>
+            {strip !== false && <Banner variant="strip" fn={strip || undefined} />}
+            <div class="container page-head rise">
+              <h1>{heading}</h1>
+              {intro && <p class="intro" set:html={intro} />}
+            </div>
+            <div class="container page-body">
+              <slot />
+            </div>
+          </>
+        ) : (
+          <slot />
+        )
+      }
+    </main>
+    <footer class="container">
+      <div class="foot">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span class="faint">{site.footer}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .page-head {
+    margin-top: -3.2rem;
+    position: relative;
+  }
+  .page-head h1 {
+    margin-bottom: 0.4rem;
+  }
+  .intro {
+    color: var(--text-2);
+    font-size: 1.08rem;
+    max-width: 62ch;
+  }
+  .page-body {
+    padding-bottom: 4rem;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+  }
+</style>

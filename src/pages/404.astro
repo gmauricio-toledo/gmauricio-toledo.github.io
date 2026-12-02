@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+---
+
+<Base title="Not found" heading="404: this point is not in the domain" strip="essential">
+  <p class="muted">The page you were looking for doesn't exist (or has been analytically continued elsewhere).</p>
+  <a class="pill solid" href={url('/')}>Back to the home page</a>
+</Base>

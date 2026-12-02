@@ -1,0 +1,149 @@
+/* ─────────────────────────────────────────────────────────────
+   COLOR THEMES
+   Each theme has a dark block and a light block with the same
+   variables. To pick a theme, change `theme:` in site.config.ts.
+   To make a new one: copy a whole theme (both blocks), rename it,
+   and change the colors. That's it.
+
+   --bg          page background
+   --surface     cards, menus
+   --surface-2   card hover, code blocks
+   --border      thin lines
+   --text        main text
+   --text-2      secondary text
+   --text-3      dates, labels, hints
+   --accent      links, highlights, active menu item
+   --accent-soft accent-tinted backgrounds (chips, tags)
+   --on-accent   text on top of a solid accent color
+   --banner-sat  saturation of the complex-function banners (0–1)
+   --banner-lo   darkest lightness of the banners (0–1)
+   --banner-hi   brightest lightness of the banners (0–1)
+   ───────────────────────────────────────────────────────────── */
+
+/* ── nocturne: deep ink + sea-glass teal (the default) ───────── */
+[data-theme='nocturne'][data-mode='dark'] {
+  --bg: #12141a;
+  --surface: #1a1d26;
+  --surface-2: #232733;
+  --border: #2a2f3c;
+  --text: #e6e8ee;
+  --text-2: #b4b9c7;
+  --text-3: #7a8194;
+  --accent: #7dd3c0;
+  --accent-soft: rgba(125, 211, 192, 0.12);
+  --on-accent: #0b1714;
+  --banner-sat: 0.62;
+  --banner-lo: 0.14;
+  --banner-hi: 0.47;
+}
+[data-theme='nocturne'][data-mode='light'] {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --border: #dfe2e8;
+  --text: #151821;
+  --text-2: #444a58;
+  --text-3: #7a8194;
+  --accent: #0f8a74;
+  --accent-soft: rgba(15, 138, 116, 0.1);
+  --on-accent: #ffffff;
+  --banner-sat: 0.6;
+  --banner-lo: 0.52;
+  --banner-hi: 0.84;
+}
+
+/* ── ember: warm charcoal + amber ────────────────────────────── */
+[data-theme='ember'][data-mode='dark'] {
+  --bg: #15120f;
+  --surface: #1e1a16;
+  --surface-2: #29231d;
+  --border: #332b23;
+  --text: #f1ebe4;
+  --text-2: #c7bcb0;
+  --text-3: #8c8075;
+  --accent: #f2a65a;
+  --accent-soft: rgba(242, 166, 90, 0.13);
+  --on-accent: #1d1206;
+  --banner-sat: 0.7;
+  --banner-lo: 0.15;
+  --banner-hi: 0.5;
+}
+[data-theme='ember'][data-mode='light'] {
+  --bg: #faf6f1;
+  --surface: #ffffff;
+  --surface-2: #f2ebe2;
+  --border: #e6dccf;
+  --text: #221a13;
+  --text-2: #54473b;
+  --text-3: #8c8075;
+  --accent: #b85c12;
+  --accent-soft: rgba(184, 92, 18, 0.1);
+  --on-accent: #ffffff;
+  --banner-sat: 0.6;
+  --banner-lo: 0.55;
+  --banner-hi: 0.86;
+}
+
+/* ── aurora: midnight violet + lavender ──────────────────────── */
+[data-theme='aurora'][data-mode='dark'] {
+  --bg: #121019;
+  --surface: #1b1824;
+  --surface-2: #252130;
+  --border: #2e2939;
+  --text: #ebe8f2;
+  --text-2: #bbb5c9;
+  --text-3: #837c95;
+  --accent: #b9a6ff;
+  --accent-soft: rgba(185, 166, 255, 0.13);
+  --on-accent: #130c2b;
+  --banner-sat: 0.7;
+  --banner-lo: 0.16;
+  --banner-hi: 0.5;
+}
+[data-theme='aurora'][data-mode='light'] {
+  --bg: #f7f6fb;
+  --surface: #ffffff;
+  --surface-2: #efedf6;
+  --border: #e0dcec;
+  --text: #19152a;
+  --text-2: #4a4460;
+  --text-3: #837c95;
+  --accent: #6a4fd8;
+  --accent-soft: rgba(106, 79, 216, 0.1);
+  --on-accent: #ffffff;
+  --banner-sat: 0.55;
+  --banner-lo: 0.55;
+  --banner-hi: 0.86;
+}
+
+/* ── graphite: near-monochrome, banners in grayscale ─────────── */
+[data-theme='graphite'][data-mode='dark'] {
+  --bg: #111111;
+  --surface: #191919;
+  --surface-2: #222222;
+  --border: #2c2c2c;
+  --text: #ececec;
+  --text-2: #b5b5b5;
+  --text-3: #7d7d7d;
+  --accent: #ff6b4a;
+  --accent-soft: rgba(255, 107, 74, 0.12);
+  --on-accent: #1a0904;
+  --banner-sat: 0;
+  --banner-lo: 0.12;
+  --banner-hi: 0.48;
+}
+[data-theme='graphite'][data-mode='light'] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --border: #e3e3e3;
+  --text: #141414;
+  --text-2: #4a4a4a;
+  --text-3: #808080;
+  --accent: #d2462b;
+  --accent-soft: rgba(210, 70, 43, 0.09);
+  --on-accent: #ffffff;
+  --banner-sat: 0;
+  --banner-lo: 0.6;
+  --banner-hi: 0.92;
+}

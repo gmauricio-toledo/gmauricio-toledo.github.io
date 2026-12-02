@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, mdInline, url, isExternal } from '../lib/data';
+
+const items = loadData<any[]>('offtheclock');
+---
+
+<Base title="Off the clock" heading="Off the clock" strip="roots" intro="Things I do when I'm not doing mathematics (or when I'm pretending not to).">
+  <section class="section grid">
+    {
+      items.map((it, i) => {
+        const Tag = it.url ? 'a' : 'div';
+        return (
+          <Tag class="card item rise" style={`animation-delay:${i * 0.06}s`} href={it.url ? url(it.url) : undefined} target={isExternal(it.url) ? '_blank' : undefined}>
+            <span class="ico">
+              <Icon name={it.icon ?? 'sparkles'} size={22} />
+            </span>
+            <h3>{it.title}</h3>
+            {it.description && <p class="muted" set:html={mdInline(it.description)} />}
+            {it.url && (
+              <span class="go mono">
+                Visit <Icon name="arrow-right" size={14} />
+              </span>
+            )}
+          </Tag>
+        );
+      })
+    }
+  </section>
+</Base>
+
+<style>
+  .item {
+    padding: 1.5rem;
+  }
+  .ico {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 1rem;
+    transition: transform 0.3s var(--ease);
+  }
+  a.item:hover .ico {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .item h3 {
+    font-size: 1.15rem;
+  }
+  .item p {
+    font-size: 0.93rem;
+    margin-bottom: 0.8rem;
+  }
+  .go {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+</style>

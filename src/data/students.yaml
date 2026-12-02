@@ -1,0 +1,20 @@
+# STUDENTS & GROUP
+current:
+  - name: Ana López
+    level: PhD
+    since: 2026
+    topic: Hausdorff dimension of limit sets
+  - name: Carlos Ruiz
+    level: MSc
+    since: 2025
+    topic: Domain coloring and conformal maps
+former:
+  - name: María Torres
+    level: PhD
+    year: 2024
+    thesis: Deformations of Schottky groups
+    now: Postdoc, Some University
+  - name: Luis Pérez
+    level: BSc
+    year: 2023
+    thesis: Visualizing Möbius transformations

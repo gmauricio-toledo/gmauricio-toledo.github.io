@@ -1,0 +1,271 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Thumb from '../components/Thumb.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../../site.config';
+import { loadData, md, mdInline, url, byDateDesc, fmtDate, slugify, plain, toDate } from '../lib/data';
+
+const news = loadData<any[]>('news').sort(byDateDesc('date')).slice(0, site.homeNewsCount);
+const research = loadData<any[]>('research').sort(byDateDesc('updated'));
+const gallery = loadData<any[]>('gallery').sort(byDateDesc('date'));
+const courses = loadData<any[]>('courses').sort(byDateDesc('updated'));
+const pubs = loadData<any[]>('publications').sort((a, b) => b.year - a.year);
+const talks = loadData<any[]>('talks').sort(byDateDesc('date'));
+const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+
+// Build the "latest" cards in the order chosen in site.config.ts
+const builders: Record<string, () => any> = {
+  research: () => {
+    const r = research[0];
+    return r && { kind: 'research/', title: r.title, text: plain(r.summary), date: r.updated, href: `/research/#${slugify(r.title)}`, fn: r.fn ?? 'blaschke' };
+  },
+  gallery: () => {
+    const g = gallery.find((x) => x.status !== 'soon') ?? gallery[0];
+    return g && { kind: 'gallery/', title: g.title, text: plain(g.description), date: g.date, href: g.url ?? `/gallery/${g.slug}/`, fn: g.fn ?? 'rational' };
+  },
+  teaching: () => {
+    const c = courses[0];
+    return c && { kind: 'teaching/', title: c.name, text: plain(c.description ?? `${c.level} · ${c.term}`), date: c.updated, meta: `${c.code ?? ''} · ${c.term}`, href: `/teaching/#${slugify(c.name)}`, fn: 'roots' };
+  },
+  publications: () => {
+    const p = pubs[0];
+    return p && { kind: 'publications/', title: p.title, text: p.venue, date: String(p.year), href: '/publications/', fn: 'essential' };
+  },
+  talks: () => {
+    const t = talks[0];
+    return t && { kind: 'talks/', title: t.title, text: `${t.event}, ${t.place}`, date: t.date, href: '/publications/#talks', fn: 'tangent' };
+  },
+  notes: () => {
+    const n = notes[0];
+    return n && { kind: 'notes/', title: n.data.title, text: n.data.summary ?? '', date: n.data.date.toISOString().slice(0, 10), href: `/gallery/notes/${n.id}/`, fn: 'sine-mix' };
+  },
+};
+const cards = site.homeCards.map((k) => builders[k]?.()).filter(Boolean);
+---
+
+<Base>
+  <Banner variant="hero" />
+
+  <section class="container hero">
+    <div class="who rise">
+      <img class="avatar" src={url(site.photo)} alt={`Photo of ${site.name}`} width="132" height="132" />
+      <div>
+        <h1>{site.name}</h1>
+        <p class="role mono">{site.title}</p>
+        <p class="aff">{site.affiliation}</p>
+      </div>
+    </div>
+    <div class="bio rise d1" set:html={md(site.bio)} />
+    <div class="links rise d1">
+      {
+        site.links.map((l) => (
+          <a class="pill" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            <Icon name={l.icon} size={14} />
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section latest rise d2" aria-labelledby="latest-h">
+    <div class="section-title">
+      <h2 id="latest-h">Latest</h2>
+    </div>
+    <div class="cards">
+      {
+        cards.map((c) => (
+          <a class="card" href={url(c.href)}>
+            <Thumb fn={c.fn} height="120px" />
+            <div class="card-body">
+              <div class="card-top">
+                <span class="eyebrow">{c.kind}</span>
+                <span class="date mono">{fmtDate(c.date)}</span>
+              </div>
+              <h3 set:html={mdInline(c.title)} />
+              {c.text && <p set:html={mdInline(c.text)} />}
+              <span class="go">
+                Open <Icon name="arrow-right" size={14} />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section news rise d3" aria-labelledby="news-h">
+    <div class="section-title">
+      <h2 id="news-h">News</h2>
+    </div>
+    <ol>
+      {
+        news.map((n) => (
+          <li>
+            <time class="mono" datetime={String(n.date)}>{fmtDate(n.date, 'day')}</time>
+            <span set:html={mdInline(n.text)} />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    margin-top: -88px;
+  }
+  .who {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--bg);
+    background: var(--surface-2);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  h1 {
+    margin: 0 0 0.25rem;
+  }
+  .role {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.92rem;
+  }
+  .aff {
+    margin: 0.1rem 0 0;
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .bio {
+    max-width: 64ch;
+    font-size: 1.12rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .bio :global(p) {
+    margin: 0 0 0.75rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .cards .card {
+    padding: 0.55rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-body {
+    padding: 0.85rem 0.6rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.45rem;
+  }
+  .date {
+    font-size: 0.72rem;
+    color: var(--text-3);
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+  .card p {
+    color: var(--text-2);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0 0 0.8rem;
+  }
+  .go {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    transition: gap 0.2s ease;
+  }
+  .card:hover .go {
+    gap: 0.55rem;
+  }
+
+  .news ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--border);
+  }
+  .news li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0 0.7rem 1.4rem;
+  }
+  .news li::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 1.15rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+  }
+  .news li:first-child::before {
+    background: var(--accent);
+  }
+  time {
+    color: var(--text-3);
+    font-size: 0.8rem;
+    padding-top: 0.15rem;
+  }
+
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      margin-top: -70px;
+    }
+    .who {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+    .avatar {
+      width: 104px;
+      height: 104px;
+    }
+    .news li {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>

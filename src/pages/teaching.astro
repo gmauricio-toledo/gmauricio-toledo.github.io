@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, mdInline, slugify, url, isExternal } from '../lib/data';
+
+const courses = loadData<any[]>('courses');
+const current = courses.filter((c) => c.current);
+const past = courses.filter((c) => !c.current);
+---
+
+<Base title="Teaching" heading="Teaching" strip="roots" intro="Courses, notes and materials.">
+  {
+    current.length > 0 && (
+      <section class="section">
+        <div class="section-title">
+          <h2>This term</h2>
+        </div>
+        <div class="grid">
+          {current.map((c) => (
+            <article class="card course" id={slugify(c.name)}>
+              <div class="top">
+                <span class="eyebrow">{c.code}</span>
+                <span class="tag">{c.level}</span>
+              </div>
+              <h3>{c.name}</h3>
+              <p class="faint mono small">{c.term}</p>
+              {c.description && <p class="muted" set:html={mdInline(c.description)} />}
+              {c.materials && (
+                <div class="mats">
+                  {c.materials.map((m: any) => (
+                    <a class="pill" href={url(m.url)} target={isExternal(m.url) ? '_blank' : undefined}>
+                      <Icon name="book-open" size={13} />
+                      {m.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    past.length > 0 && (
+      <section class="section">
+        <div class="section-title">
+          <h2>Previously</h2>
+          <span class="count">{past.length}</span>
+        </div>
+        <ul class="past">
+          {past.map((c) => (
+            <li id={slugify(c.name)}>
+              <span class="mono faint small">{c.term}</span>
+              <span>
+                <strong>{c.name}</strong> <span class="faint mono small">{c.code}</span>
+              </span>
+              <span class="muted small">{c.level}</span>
+              <span class="mats">
+                {(c.materials ?? []).map((m: any) => (
+                  <a class="small" href={url(m.url)}>
+                    {m.label}
+                  </a>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .course {
+    scroll-margin-top: 90px;
+  }
+  .course:target {
+    border-color: var(--accent);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+  }
+  .course h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.1rem;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+  .course p {
+    margin-bottom: 0.8rem;
+  }
+  .mats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .past {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .past li {
+    display: grid;
+    grid-template-columns: 8rem 1fr 9rem auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .past .mats {
+    gap: 0.8rem;
+  }
+  @media (max-width: 700px) {
+    .past li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

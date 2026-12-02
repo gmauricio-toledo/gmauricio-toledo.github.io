@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../../site.config';
+import { loadData, mdInline, fmtDate, byDateDesc } from '../lib/data';
+
+const pubs = loadData<any[]>('publications').sort((a, b) => Number(b.year) - Number(a.year));
+const talks = loadData<any[]>('talks').sort(byDateDesc('date'));
+
+const typeLabels: Record<string, string> = {
+  journal: 'Journal',
+  preprint: 'Preprint',
+  proceedings: 'Proceedings',
+  book: 'Book',
+  thesis: 'Thesis',
+};
+const types = [...new Set(pubs.map((p) => p.type ?? 'journal'))];
+const years = [...new Set(pubs.map((p) => String(p.year)))];
+
+const me = new Set(site.authorNames);
+const authors = (list: string[] = []) =>
+  list.map((a) => (me.has(a) ? `<span class="me">${a}</span>` : a)).join(', ');
+
+const links = (p: any) =>
+  [
+    p.arxiv && { label: 'arXiv', icon: 'file-text', href: `https://arxiv.org/abs/${p.arxiv}` },
+    p.doi && { label: 'DOI', icon: 'link', href: `https://doi.org/${p.doi}` },
+    p.pdf && { label: 'PDF', icon: 'download', href: p.pdf },
+    p.code && { label: 'Code', icon: 'code', href: p.code },
+    p.url && { label: 'Web', icon: 'external-link', href: p.url },
+  ].filter(Boolean);
+
+let n = pubs.length + 1;
+---
+
+<Base title="Publications" heading="Publications" strip="essential" intro="Papers, preprints and talks.">
+  <nav class="jump mono" aria-label="On this page">
+    <a href="#papers">papers <span class="faint">{pubs.length}</span></a>
+    <a href="#talks">talks <span class="faint">{talks.length}</span></a>
+  </nav>
+
+  <section class="section" id="papers">
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button class="pill" data-filter="all" aria-pressed="true">All</button>
+      {
+        types.map((t) => (
+          <button class="pill" data-filter={t} aria-pressed="false">
+            {typeLabels[t] ?? t}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      years.map((y) => (
+        <div class="year-group" data-year={y}>
+          <h2 class="year mono">{y}</h2>
+          <ol class="pubs">
+            {pubs
+              .filter((p) => String(p.year) === y)
+              .map((p) => (
+                <li class="pub" data-type={p.type ?? 'journal'}>
+                  <span class="num mono">[{--n}]</span>
+                  <div>
+                    <div class="ptitle" set:html={mdInline(p.title)} />
+                    <div class="authors" set:html={authors(p.authors)} />
+                    <div class="venue">
+                      <em set:html={mdInline(p.venue)} />
+                      {p.type && p.type !== 'journal' && <span class="tag">{typeLabels[p.type] ?? p.type}</span>}
+                    </div>
+                    {p.note && <div class="note faint" set:html={mdInline(p.note)} />}
+                    <div class="plinks">
+                      {links(p).map((l: any) => (
+                        <a class="pill" href={l.href} target="_blank" rel="noopener">
+                          <Icon name={l.icon} size={13} />
+                          {l.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+          </ol>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="section" id="talks">
+    <div class="section-title">
+      <h2>Talks</h2>
+      <span class="count">{talks.length}</span>
+    </div>
+    <ul class="talks">
+      {
+        talks.map((t) => (
+          <li>
+            <time class="mono faint">{fmtDate(t.date)}</time>
+            <div>
+              <div class="ptitle" set:html={mdInline(t.title)} />
+              <div class="muted">
+                {t.event}
+                {t.place && <span class="faint"> · {t.place}</span>}
+              </div>
+              {(t.slides || t.video) && (
+                <div class="plinks">
+                  {t.slides && (
+                    <a class="pill" href={t.slides}>
+                      <Icon name="presentation" size={13} />
+                      Slides
+                    </a>
+                  )}
+                  {t.video && (
+                    <a class="pill" href={t.video}>
+                      <Icon name="video" size={13} />
+                      Video
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.pub').forEach((li) => {
+        li.hidden = f !== 'all' && li.dataset.type !== f;
+      });
+      document.querySelectorAll<HTMLElement>('.year-group').forEach((g) => {
+        g.hidden = !g.querySelector('.pub:not([hidden])');
+      });
+    }),
+  );
+</script>
+
+<style>
+  .jump {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+  }
+  .jump a {
+    color: var(--text-2);
+  }
+  .jump a:hover {
+    color: var(--accent);
+  }
+  #papers {
+    margin-top: 2rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+  .year-group {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .year {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .pub,
+  .talks li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.5rem;
+  }
+  .num {
+    color: var(--text-3);
+    font-size: 0.8rem;
+    padding-top: 0.2rem;
+  }
+  .ptitle {
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .authors {
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .authors :global(.me) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .venue {
+    color: var(--text-2);
+    font-size: 0.92rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .plinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .plinks .pill {
+    font-size: 0.72rem;
+    padding: 0.18rem 0.55rem;
+  }
+  .talks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .talks li {
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .talks time {
+    font-size: 0.82rem;
+    padding-top: 0.2rem;
+  }
+  #talks {
+    scroll-margin-top: 80px;
+  }
+  @media (max-width: 640px) {
+    .year-group,
+    .talks li {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

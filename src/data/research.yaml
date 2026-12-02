@@ -1,0 +1,25 @@
+# RESEARCH LINES — one entry per topic.
+#   updated: used to pick the "latest research" card on the home page
+#   fn: optional banner function for the card (rational, roots, essential, blaschke, tangent, sine-mix)
+- title: Limit sets of Kleinian groups
+  updated: 2026-11-20
+  tags: [Kleinian groups, fractal geometry]
+  fn: blaschke
+  summary: |
+    How the geometry of a discrete group $\Gamma < \mathrm{PSL}(2,\mathbb{C})$ shapes its limit set
+    $\Lambda(\Gamma)$. Current focus: Hausdorff dimension along deformation spaces and
+    explicit pictures of quasi-Fuchsian groups.
+- title: Value distribution of meromorphic functions
+  updated: 2025-09-01
+  tags: [Nevanlinna theory, complex analysis]
+  fn: essential
+  summary: |
+    Growth, deficiencies and the behaviour of meromorphic functions near essential singularities,
+    with an eye on explicit examples you can actually plot.
+- title: Visualization in complex analysis
+  updated: 2026-09-01
+  tags: [software, teaching]
+  fn: rational
+  summary: |
+    Building tools to *see* complex functions and group actions: domain coloring, vector fields,
+    and limit-set renderers used both in research and in the classroom.

@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Thumb from '../components/Thumb.astro';
+import { loadData, md, slugify, byDateDesc } from '../lib/data';
+
+const lines = loadData<any[]>('research');
+const students = loadData<any>('students');
+const current = students?.current ?? [];
+const former = students?.former ?? [];
+---
+
+<Base title="Research" heading="Research" strip="blaschke" intro="What I work on, and the people I work with.">
+  <section class="section lines">
+    {
+      lines.map((r, i) => (
+        <article id={slugify(r.title)} class="line rise" style={`animation-delay:${i * 0.06}s`}>
+          <Thumb fn={r.fn ?? 'rational'} height="100%" />
+          <div class="body">
+            <h2>{r.title}</h2>
+            {r.tags && (
+              <div class="tags">
+                {r.tags.map((t: string) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            )}
+            <div class="prose" set:html={md(r.summary)} />
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="section" id="group">
+    <div class="section-title">
+      <h2>Students &amp; group</h2>
+    </div>
+    {
+      current.length > 0 && (
+        <>
+          <h3 class="sub">Current</h3>
+          <div class="grid people">
+            {current.map((s: any) => (
+              <div class="card person">
+                <div class="initials mono">
+                  {s.name
+                    .split(' ')
+                    .map((w: string) => w[0])
+                    .slice(0, 2)
+                    .join('')}
+                </div>
+                <div>
+                  <strong>{s.url ? <a href={s.url}>{s.name}</a> : s.name}</strong>
+                  <div class="faint mono small">
+                    {s.level} · since {s.since}
+                  </div>
+                  {s.topic && <div class="muted small">{s.topic}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )
+    }
+    {
+      former.length > 0 && (
+        <>
+          <h3 class="sub">Former</h3>
+          <ul class="former">
+            {former.map((s: any) => (
+              <li>
+                <span class="mono faint small">
+                  {s.level}, {s.year}
+                </span>
+                <span>
+                  <strong>{s.name}</strong>
+                  {s.thesis && <em class="muted"> · {s.thesis}</em>}
+                  {s.now && <span class="faint"> → {s.now}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.6rem;
+    scroll-margin-top: 90px;
+  }
+  .line:target {
+    border-color: var(--accent);
+  }
+  .line :global(dc-thumb) {
+    min-height: 170px;
+  }
+  .body {
+    padding: 0.8rem 0.8rem 0.2rem 0;
+  }
+  .body h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+  .tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+  .body .prose {
+    color: var(--text-2);
+  }
+  .sub {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--text-3);
+    margin: 1.5rem 0 0.75rem;
+  }
+  .person {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .initials {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+  .former {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .former li {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 700px) {
+    .line {
+      grid-template-columns: 1fr;
+    }
+    .line :global(dc-thumb) {
+      min-height: 120px;
+    }
+    .body {
+      padding: 0.4rem 0.6rem;
+    }
+    .former li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

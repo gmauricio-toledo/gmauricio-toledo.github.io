@@ -1,0 +1,33 @@
+# TEACHING
+#   current: true → listed under "This term"
+#   updated: used for the "latest teaching" card on the home page
+- name: Complex Variables
+  code: MAT 320
+  term: Fall 2026
+  level: Undergraduate
+  current: true
+  updated: 2026-11-10
+  description: Holomorphic functions, Cauchy's theorem, residues, conformal maps, with lots of pictures.
+  materials:
+    - { label: Lecture notes, url: '#' }
+    - { label: Problem sets, url: '#' }
+    - { label: Field plotter, url: /gallery/field-plotter/ }
+- name: Hyperbolic Geometry
+  code: MAT 615
+  term: Fall 2026
+  level: Graduate
+  current: true
+  updated: 2026-09-05
+  description: The hyperbolic plane and space, Fuchsian and Kleinian groups.
+  materials:
+    - { label: Syllabus, url: '#' }
+- name: Real Analysis I
+  code: MAT 301
+  term: Spring 2026
+  level: Undergraduate
+  updated: 2026-01-15
+- name: Riemann Surfaces
+  code: MAT 640
+  term: Fall 2025
+  level: Graduate
+  updated: 2025-08-20

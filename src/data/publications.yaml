@@ -1,0 +1,34 @@
+# PUBLICATIONS
+#   type: journal | preprint | proceedings | book | thesis
+#   Links are optional: arxiv, doi, pdf, code, url
+- title: Limit sets of quasi-Fuchsian groups via circle chains
+  authors: [Y. Name, A. Coauthor]
+  venue: Geometriae Dedicata (to appear)
+  year: 2026
+  type: journal
+  arxiv: 2601.00001
+- title: Explicit Schottky groups with prescribed limit set dimension
+  authors: [M. Torres, Y. Name]
+  venue: arXiv preprint
+  year: 2026
+  type: preprint
+  arxiv: 2605.00002
+  code: https://github.com/
+- title: Deficient values of meromorphic functions of finite order
+  authors: [Y. Name]
+  venue: Journal of Complex Analysis, 12(3), 201–230
+  year: 2024
+  type: journal
+  doi: 10.0000/example.2024
+- title: Seeing Möbius transformations
+  authors: [Y. Name, L. Pérez]
+  venue: 'Proceedings of Bridges: Mathematics and Art'
+  year: 2023
+  type: proceedings
+  pdf: '#'
+- title: A note on Blaschke products and their critical points
+  authors: [B. Colleague, Y. Name]
+  venue: Complex Variables and Elliptic Equations, 67, 88–97
+  year: 2022
+  type: journal
+  doi: 10.0000/example.2022

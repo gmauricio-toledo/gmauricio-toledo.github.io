@@ -1,0 +1,17 @@
+# OFF THE CLOCK — anything you like.
+#   icon: any name from https://lucide.dev/icons (music, footprints, book-open, camera, mountain…)
+#   url: optional link (internal or external)
+- title: Music
+  icon: music
+  description: What I play, record and listen to.
+  url: '#'
+- title: Running
+  icon: footprints
+  description: My public running dashboard, kilometers, races and slow Sunday long runs.
+  url: '#'
+- title: Reading
+  icon: book-open
+  description: Books that stuck with me, mathematical and otherwise.
+- title: Elsewhere
+  icon: link
+  description: Other corners of the internet I like.

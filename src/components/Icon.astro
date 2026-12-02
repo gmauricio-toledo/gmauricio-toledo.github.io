@@ -1,0 +1,22 @@
+---
+// Any icon name from https://lucide.dev/icons (e.g. 'music', 'mail', 'book-open')
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 16 } = Astro.props;
+const file = path.resolve('node_modules/lucide-static/icons', `${name}.svg`);
+let svg = fs.existsSync(file)
+  ? fs.readFileSync(file, 'utf8')
+  : fs.readFileSync(path.resolve('node_modules/lucide-static/icons/circle.svg'), 'utf8');
+svg = svg
+  .replace(/<!--.*?-->/s, '')
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace('<svg', '<svg aria-hidden="true"');
+---
+
+<Fragment set:html={svg} />

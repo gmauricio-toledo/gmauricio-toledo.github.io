@@ -1,0 +1,26 @@
+# GALLERY — interactive tools, visualizations, dashboards.
+#   embed: URL of a tool hosted elsewhere (e.g. another GitHub repo). A page
+#          /gallery/<slug>/ is created with your menu on top and the tool below.
+#   url:   use instead of embed to just link somewhere.
+#   status: live | soon
+#   fn: banner function for the card thumbnail
+- slug: field-plotter
+  title: Complex field plotter
+  date: 2026-09-01
+  status: live
+  fn: rational
+  # ↓ replace with your plotter's address, e.g. https://USERNAME.github.io/field-plotter/
+  embed: /embeds/plotter-placeholder.html
+  description: Type any complex function and explore its domain coloring and vector field in real time.
+- slug: kleinian
+  title: Kleinian limit sets
+  date: 2026-12-01
+  status: soon
+  fn: blaschke
+  description: Choose generators in $\mathrm{PSL}(2,\mathbb{C})$ and watch the limit set appear.
+- slug: dashboards
+  title: Dashboards
+  date: 2026-12-01
+  status: soon
+  fn: tangent
+  description: Data dashboards from projects and courses.
