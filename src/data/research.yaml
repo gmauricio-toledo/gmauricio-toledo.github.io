@@ -1,17 +1,17 @@
 # RESEARCH LINES — one entry per topic.
 #   updated: used to pick the "latest research" card on the home page
 #   fn: optional banner function for the card (rational, roots, essential, blaschke, tangent, sine-mix)
-- title: Limit sets of Kleinian groups
-  updated: 2026-11-20
-  tags: [Kleinian groups, fractal geometry]
+- title: Complex Kleinian Groups
+  updated: 2026-12-02
+  tags: [Kleinian groups, Complex Dynamics, Complex Geometry]
   fn: blaschke
   summary: |
     How the geometry of a discrete group $\Gamma < \mathrm{PSL}(2,\mathbb{C})$ shapes its limit set
     $\Lambda(\Gamma)$. Current focus: Hausdorff dimension along deformation spaces and
     explicit pictures of quasi-Fuchsian groups.
-- title: Value distribution of meromorphic functions
+- title: Geometric Deep Learning
   updated: 2025-09-01
-  tags: [Nevanlinna theory, complex analysis]
+  tags: [Natural Language Processing, Deep Learning]
   fn: essential
   summary: |
     Growth, deficiencies and the behaviour of meromorphic functions near essential singularities,
