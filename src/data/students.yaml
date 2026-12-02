@@ -1,20 +1,20 @@
 # STUDENTS & GROUP
 current:
-  - name: Ana López
-    level: PhD
-    since: 2026
-    topic: Hausdorff dimension of limit sets
-  - name: Carlos Ruiz
+  - name: Braulio Sánchez
     level: MSc
-    since: 2025
-    topic: Domain coloring and conformal maps
+    since: 2026
+    topic: Internal representaions in LLMs
+  - name: Gabriel Miranda
+    level: MSc
+    since: 2024
+    topic: Edge reductions in TDA
 former:
-  - name: María Torres
-    level: PhD
-    year: 2024
-    thesis: Deformations of Schottky groups
-    now: Postdoc, Some University
-  - name: Luis Pérez
+  - name: Sebastian Garate
     level: BSc
-    year: 2023
-    thesis: Visualizing Möbius transformations
+    year: 2026
+    thesis: Generalizaciones de grupo Kleinianos: un estudio comparativo a través de espacios cocientes
+    now: ...
+  - name: Emmanuel  Ortiz
+    level: BSc
+    year: 2026
+    thesis: Un estudio sobre la relación entre el clustering y la homología persistente
