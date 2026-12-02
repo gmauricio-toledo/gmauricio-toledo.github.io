@@ -1,4 +1,4 @@
-# STUDENTS & GROUP
+# STUDENTS
 current:
   - name: Braulio Sánchez
     level: MSc
@@ -12,9 +12,9 @@ former:
   - name: Sebastian Garate
     level: BSc
     year: 2026
-    thesis: Generalizaciones de grupo Kleinianos: un estudio comparativo a través de espacios cocientes
+    thesis: 'Generalizaciones de grupo Kleinianos: un estudio comparativo a través de espacios cocientes'
     now: ...
   - name: Emmanuel  Ortiz
     level: BSc
     year: 2026
-    thesis: Un estudio sobre la relación entre el clustering y la homología persistente
+    thesis: 'Un estudio sobre la relación entre el clustering y la homología persistente'
